@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ETHIO MY SITE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+    background:
+    linear-gradient(rgba(5,10,30,0.78), rgba(5,10,30,0.9)),
+    url("https://images.unsplash.com/photo-1794135334937-f78cda8918af?w=1600")
+    center/cover fixed;
+}
+
+/* HEADER */
+header {
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00e5ff;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.12);
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #00bcd4;
+    transform: translateY(-4px);
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 90px 20px 65px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 0 0 20px #00bcd4;
+}
+
+.hero h1 span {
+    color: #00e5ff;
+}
+
+.hero p {
+    font-size: 19px;
+    color: #dddddd;
+    line-height: 1.7;
+}
+
+/* CARDS */
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.card .icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #dddddd;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.07);
+    filter: brightness(1.2);
+}
+
+.blue { background: #087cf0; }
+.purple { background: #8e44ad; }
+.red { background: #e53935; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 65px;
+    padding: 25px;
+    background: rgba(0,0,0,0.4);
+    color: #cccccc;
+}
+
+footer span {
+    color: #00e5ff;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding-top: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🇪🇹 ETHIO MY SITE</div>
+
+    <nav>
+        <a href="https://gemini.google.com/app" target="_blank">✨ AI Mode</a>
+        <a href="https://www.google.com" target="_blank">🔍 Google</a>
+        <a href="https://www.youtube.com" target="_blank">▶ YouTube</a>
+        <a href="https://translate.google.com/?sl=en&tl=am&op=translate"
+        target="_blank">🌐 Translator</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>WELCOME TO <span>ETHIO MY SITE</span></h1>
+
+    <p>
+        Your Gateway to Learning, Technology and Entertainment.<br>
+        Learn More. Dream Bigger. Achieve More!
+    </p>
+</section>
+
+<main>
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h2>Grade 12 Matric Learning</h2>
+            <p>
+                Improve your knowledge and prepare
+                yourself for the Grade 12 matric examination.
+            </p>
+            <a href="miki.html" target="_blank"
+            class="btn blue">Start Learning →</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h2>Computer Programming</h2>
+            <p>
+                Discover the world of programming.
+                Learn coding and build your own projects for free.
+            </p>
+            <a href="free.html" target="_blank"
+            class="btn purple">Get Started →</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚽</div>
+            <h2>Football Live</h2>
+            <p>
+                Explore football coverage and
+                follow your favorite teams and matches.
+            </p>
+            <a href="https://www.epic-sports.blog/"
+            target="_blank" class="btn red">Watch Live →</a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 <span>ETHIO MY SITE</span> | All Rights Reserved</p>
+    <p>Designed with ❤️ for Education and Technology</p>
+</footer>
+
+</body>
+</html>

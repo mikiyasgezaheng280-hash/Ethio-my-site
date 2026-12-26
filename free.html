@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ETHIO MY SITE - Learn Programming</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,25,0.75), rgba(0,0,0,0.9)),
+        url("https://plus.unsplash.com/premium_photo-1661877737564-3dfd7282efcb?w=1200");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    padding: 30px 15px;
+}
+
+header {
+    text-align: center;
+    padding-top: 35px;
+}
+
+header h1 {
+    display: inline-block;
+    background: linear-gradient(45deg, #001f75, #007bff);
+    padding: 22px 40px;
+    border-radius: 40px;
+    font-size: 35px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+}
+
+header p {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #ddd;
+}
+
+.learning-container {
+    max-width: 850px;
+    margin: 60px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.learning-card {
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 45px 20px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.learning-card:hover {
+    transform: translateY(-10px);
+    background: rgba(0,35,90,0.85);
+}
+
+.learning-card h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.learning-card p {
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.learning-card a {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 19px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.youtube a {
+    background: linear-gradient(45deg, #e60000, #ff5555);
+}
+
+.website a {
+    background: linear-gradient(45deg, #111, #555);
+    border: 1px solid white;
+}
+
+.learning-card a:hover {
+    background: linear-gradient(45deg, orange, gold);
+    color: black;
+    transform: scale(1.08);
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .learning-container {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 24px;
+        padding: 18px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💻 I WANT TO LEARN</h1>
+    <p>Choose your learning platform and start building your skills!</p>
+</header>
+
+<div class="learning-container">
+
+    <div class="learning-card youtube">
+        <h2>▶ YouTube</h2>
+        <p>Learn programming through video tutorials, lessons, and practical examples.</p>
+        <a href="https://www.youtube.com/results?search_query=brocode"
+           target="_blank" rel="noopener noreferrer">
+           START LEARNING →
+        </a>
+    </div>
+
+    <div class="learning-card website">
+        <h2>🌐 WEBSITE</h2>
+        <p>Explore free programming courses and practice coding with interactive lessons.</p>
+        <a href="https://www.freecodecamp.org/"
+           target="_blank" rel="noopener noreferrer">
+           START LEARNING →
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 ETHIO MY SITE | Code • Create • Innovate
+</footer>
+
+</body>
+</html>

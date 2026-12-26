@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Choose Your Science Field | ETHIO MY SITE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+
+    background:
+    linear-gradient(rgba(0,0,30,0.75), rgba(0,0,0,0.85)),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200")
+    center/cover fixed;
+
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.logo {
+    font-size: 22px;
+    color: #00e5ff;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* TITLE */
+.title {
+    margin: 65px auto 55px;
+    padding: 20px;
+    max-width: 850px;
+
+    background: rgba(0,0,80,0.75);
+    border: 2px solid #00cfff;
+    border-radius: 25px;
+
+    box-shadow: 0 0 25px rgba(0,200,255,0.4);
+}
+
+.title h1 {
+    font-size: clamp(27px, 5vw, 45px);
+    color: white;
+    text-shadow: 0 0 15px #00cfff;
+}
+
+/* SCIENCE CARDS */
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+
+.card {
+    text-align: center;
+    padding: 45px 25px;
+
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 30px #00cfff;
+}
+
+.icon {
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+    color: #00e5ff;
+}
+
+.card p {
+    font-size: 17px;
+    color: #eeeeee;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    text-decoration: none;
+
+    padding: 16px 30px;
+    font-size: 20px;
+    font-weight: bold;
+
+    color: white;
+    background: #0066cc;
+
+    border-radius: 50px;
+    border: 2px solid white;
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #00bcd4;
+    color: black;
+    transform: scale(1.08);
+}
+
+.social .btn {
+    background: #8e44ad;
+}
+
+.social .btn:hover {
+    background: #d980fa;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 50px;
+    background: rgba(0,0,0,0.5);
+    color: #cccccc;
+}
+
+footer span {
+    color: #00e5ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🇪🇹 ETHIO MY SITE
+    </div>
+
+    <div class="title">
+        <h1>🎓 CHOOSE YOUR SCIENCE FIELD</h1>
+    </div>
+
+</header>
+
+<main>
+
+    <div class="container">
+
+        <!-- NATURAL SCIENCE -->
+
+        <div class="card">
+
+            <div class="icon">🔬</div>
+
+            <h2>NATURAL SCIENCE</h2>
+
+            <p>
+                Explore Biology, Chemistry, Physics
+                and Mathematics. Discover science
+                and develop your knowledge.
+            </p>
+
+            <a href="miki natural.html"
+            target="_blank" class="btn">
+                Start Learning →
+            </a>
+
+        </div>
+
+
+        <!-- SOCIAL SCIENCE -->
+
+        <div class="card social">
+
+            <div class="icon">🌍</div>
+
+            <h2>SOCIAL SCIENCE</h2>
+
+            <p>
+                Explore History, Geography,
+                Economics and other social science
+                subjects. Understand the world.
+            </p>
+
+            <a href="miki social.html"
+            target="_blank" class="btn">
+                Start Learning →
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p>© 2026 <span>ETHIO MY SITE</span></p>
+
+    <p>Learn Today, Lead Tomorrow! 🚀</p>
+
+</footer>
+
+</body>
+</html>

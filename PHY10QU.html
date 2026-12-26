@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 10 Physics 120-Question Comprehensive Practice Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .question-card {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e1e8ed;
+            border-radius: 6px;
+            background: #fafbfc;
+        }
+        .question-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .options label:hover {
+            background: #eef2f7;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Grade 10 Physics Practice Test</h1>
+    <p class="subtitle">Comprehensive Units Review: Vectors, Motion, Equilibrium, Electricity, and Magnetism (120 Questions)</p>
+
+    <form id="quizForm">
+        <div id="questionsContainer"></div>
+
+        <div class="btn-container">
+            <button type="button" onclick="submitQuiz()">Submit All Answers</button>
+        </div>
+    </form>
+
+    <div id="results"></div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "Which of the following physical quantities is a scalar?", options: ["Velocity", "Temperature", "Displacement", "Force"], correct: "Temperature" },
+        { q: "What does the length of an arrow represent in the graphical representation of a vector?", options: ["Direction", "Magnitude", "Point of application", "Unit"], correct: "Magnitude" },
+        { q: "What is the negative of a vector defined as?", options: ["A vector with the same magnitude and same direction", "A vector with a different magnitude and same direction", "A vector with the same magnitude but opposite direction", "A zero vector"], correct: "A vector with the same magnitude but opposite direction" },
+        { q: "When two vectors act in the same direction, what is the magnitude of their resultant vector?", options: ["The difference of their magnitudes", "The sum of their magnitudes", "The product of their magnitudes", "Zero"], correct: "The sum of their magnitudes" },
+        { q: "What is the magnitude of the resultant of two perpendicular vectors of 6 units and 8 units?", options: ["2 units", "14 units", "10 units", "48 units"], correct: "10 units" },
+        { q: "What is the process of breaking a single vector into its components called?", options: ["Vector addition", "Vector resolution", "Vector multiplication", "Vector subtraction"], correct: "Vector resolution" },
+        { q: "If vector A makes an angle θ with the positive x-axis, what is its horizontal component Ax?", options: ["A sin(θ)", "A cos(θ)", "A tan(θ)", "A / cos(θ)"], correct: "A cos(θ)" },
+        { q: "What is the minimum number of unequal coplanar vectors whose sum can be zero?", options: ["2", "3", "4", "5"], correct: "3" },
+        { q: "Which method is best suited for adding more than two vectors graphically?", options: ["Triangle method", "Parallelogram method", "Polygon method", "Analytical method"], correct: "Polygon method" },
+        { q: "What is the angle of a vector whose components Ax and Ay are equal and positive?", options: ["0 degrees", "30 degrees", "45 degrees", "90 degrees"], correct: "45 degrees" },
+        { q: "What term describes the location of an object relative to a known reference point or origin?", options: ["Distance", "Displacement", "Position", "Speed"], correct: "Position" },
+        { q: "How does distance differ from displacement?", options: ["Distance is vector, displacement is scalar", "Distance is total path length, displacement is straight-line distance", "Distance can be zero while displacement cannot", "No difference"], correct: "Distance is the total path length, while displacement is the shortest straight-line distance from start to finish." },
+        { q: "What is the SI unit of velocity?", options: ["m/s^2", "m/s", "km/h", "m"], correct: "m/s" },
+        { q: "What does the reading on a car's speedometer indicate?", options: ["Average speed", "Instantaneous speed", "Average velocity", "Acceleration"], correct: "Instantaneous speed" },
+        { q: "What is acceleration defined as?", options: ["Rate of change of distance", "Rate of change of velocity", "Rate of change of displacement", "Force per unit mass"], correct: "Rate of change of velocity" },
+        { q: "If an object slows down, what is the direction of its acceleration relative to its motion?", options: ["In the same direction", "Opposite to the direction of motion", "Perpendicular to motion", "Zero"], correct: "Opposite to the direction of motion" },
+        { q: "Which kinematic equation is independent of time (t)?", options: ["v = v0 + at", "s = v0*t + 0.5*a*t^2", "v^2 = v0^2 + 2as", "s = 0.5*(v + v0)*t"], correct: "v^2 = v0^2 + 2as" },
+        { q: "What is the acceleration due to gravity (g) near the Earth's surface approximately equal to?", options: ["8.9 m/s^2", "9.8 m/s^2", "10.8 m/s^2", "3.0 x 10^8 m/s"], correct: "9.8 m/s^2" },
+        { q: "What does the slope of a position-time graph represent?", options: ["Acceleration", "Velocity", "Displacement", "Distance"], correct: "Velocity" },
+        { q: "What does the area under a velocity-time graph represent?", options: ["Acceleration", "Distance", "Displacement", "Speed"], correct: "Displacement" },
+        { q: "What does the slope of a velocity-time graph represent?", options: ["Displacement", "Velocity", "Acceleration", "Momentum"], correct: "Acceleration" },
+        { q: "What is the shape of the position-time graph for uniformly accelerated motion?", options: ["Straight line", "Parabola", "Horizontal line", "Circle"], correct: "Parabola" },
+        { q: "If two cars travel in opposite directions at 60 km/h each, what is the magnitude of their relative velocity?", options: ["0 km/h", "60 km/h", "120 km/h", "30 km/h"], correct: "120 km/h" },
+        { q: "What is the relative velocity of two cars moving in the same direction at 80 km/h each?", options: ["0 km/h", "80 km/h", "160 km/h", "40 km/h"], correct: "0 km/h" },
+        { q: "A stone is dropped from rest and falls freely. What is its initial velocity (v0)?", options: ["9.8 m/s", "0 m/s", "Depends on height", "Maximum velocity"], correct: "0 m/s" },
+        { q: "What is the property of a body by which it regains its original shape and size after removal of deforming force?", options: ["Plasticity", "Elasticity", "Ductility", "Viscosity"], correct: "Elasticity" },
+        { q: "What is the maximum deforming force up to which a body retains its elasticity called?", options: ["Breaking stress", "Elastic limit", "Yield point", "Ultimate strength"], correct: "Elastic limit" },
+        { q: "How is density defined?", options: ["Mass times volume", "Mass per unit volume", "Volume per unit mass", "Weight per unit volume"], correct: "Mass per unit volume" },
+        { q: "What is the SI unit of density?", options: ["g/cm^3", "kg/m^3", "N/m^3", "kg/L"], correct: "kg/m^3" },
+        { q: "Why is water at 4 degrees Celsius chosen as the standard for specific gravity?", options: ["Water boils at 4 C", "Water has its maximum density at 4 C", "Water freezes at 4 C", "It is easiest to measure"], correct: "Water has its maximum density at 4 C" },
+        { q: "What is specific gravity?", options: ["Ratio of density of a substance to density of water at 4 C", "Density multiplied by volume", "Weight of a body in water", "Absolute density"], correct: "Ratio of density of a substance to density of water at 4 C" },
+        { q: "What is stress defined as?", options: ["Force times area", "Force per unit area", "Change in length per unit length", "Resistance to flow"], correct: "Force per unit area" },
+        { q: "What is the SI unit of stress?", options: ["Newton (N)", "Pascal (Pa) or N/m^2", "Joule (J)", "Watt (W)"], correct: "Pascal (Pa) or N/m^2" },
+        { q: "What is strain?", options: ["Force applied per unit area", "Fractional or proportional change in dimensions", "Change in mass", "Torque applied"], correct: "Fractional or proportional change in dimensions" },
+        { q: "What is the SI unit of strain?", options: ["Meter", "Dimensionless", "Pascal", "Newton"], correct: "It is dimensionless" },
+        { q: "What does Hooke's Law state within the elastic limit?", options: ["Stress is inversely proportional to strain", "Stress is directly proportional to strain", "Strain is constant", "Stress equals strain squared"], correct: "Stress is directly proportional to strain" },
+        { q: "What is Young's Modulus defined as?", options: ["Ratio of tensile stress to tensile strain", "Ratio of shear stress to shear strain", "Ratio of volume stress to volume strain", "Product of stress and strain"], correct: "Ratio of tensile (or compressive) stress to tensile strain" },
+        { q: "What is the SI unit of Young's Modulus?", options: ["N/m", "Pascal (Pa) or N/m^2", "kg/m^3", "Dimensionless"], correct: "Pascal (Pa) or N/m^2" },
+        { q: "Which material has the highest Young's modulus among common structural metals?", options: ["Aluminum", "Copper", "Steel", "Brass"], correct: "Steel" },
+        { q: "When is a rigid body in static equilibrium?", options: ["When it moves with constant velocity", "When it is at rest with zero net force and zero net torque", "When net force is maximum", "When net torque is non-zero"], correct: "When it is at rest with zero net force and zero net torque" },
+        { q: "What does the first condition of static equilibrium require?", options: ["Net force acting on the body must be zero", "Net torque must be zero", "Velocity must be maximum", "Acceleration must be 9.8 m/s^2"], correct: "Net force acting on the body must be zero" },
+        { q: "What does the second condition of static equilibrium require?", options: ["Net force must be zero", "Net torque acting on the body must be zero", "Moment of inertia must be zero", "Angular velocity must be constant"], correct: "Net torque acting on the body must be zero" },
+        { q: "What is torque defined as?", options: ["Force times distance", "Force divided by distance", "Mass times acceleration", "Work done per second"], correct: "Force times distance (F * r * sin(theta))" },
+        { q: "What are the two types of electric charges found in nature?", options: ["Positive and negative", "Alpha and beta", "Proton and electron", "Static and dynamic"], correct: "Positive and negative" },
+        { q: "What is the SI unit of electric charge?", options: ["Ampere", "Volt", "Coulomb", "Ohm"], correct: "Coulomb" },
+        { q: "What does the law of conservation of charge state?", options: ["Charge can be created freely", "Total electric charge in an isolated system is constant", "Charges always neutralize", "Positive charges equal negative charges"], correct: "Total electric charge in an isolated system is constant" },
+        { q: "What does charge quantization mean?", options: ["Charge can be divided infinitely", "Charge exists only as integral multiples of the elementary charge e", "Charge is continuous", "Charge depends on temperature"], correct: "Charge exists only as integral multiples of the elementary charge e" },
+        { q: "Which of the following is NOT a method of charging a body?", options: ["Friction", "Conduction", "Induction", "Evaporation"], correct: "Evaporation" },
+        { q: "Charging by rubbing two neutral objects together leaves them with:", options: ["Equal and opposite charges", "Identical charges", "No charge", "Zero net charge individually"], correct: "Equal and opposite charges" },
+        { q: "What is the primary function of an electroscope?", options: ["To measure voltage", "To detect the presence and nature of electric charge", "To store charge", "To generate current"], correct: "To detect the presence and nature of electric charge" },
+        { q: "What is electrical discharge?", options: ["Slow accumulation of charge", "Very rapid transfer or neutralization of electric charges", "Flow of current in a resistor", "Magnetic induction"], correct: "Very rapid transfer or neutralization of electric charges" },
+        { q: "What is the purpose of grounding?", options: ["To increase voltage", "To provide a safe pathway to drain excess charge into the Earth", "To insulate circuits", "To generate sparks"], correct: "To provide a safe pathway to drain excess charge into the Earth" },
+        { q: "What does Coulomb's Law calculate?", options: ["Electric current", "Electrostatic force between two point charges", "Magnetic field strength", "Electric potential"], correct: "Electrostatic force between two point charges" },
+        { q: "According to Coulomb's Law, if the distance between two charges is doubled, what happens to the electrostatic force?", options: ["It is doubled", "It is halved", "It is quartered", "It remains the same"], correct: "It is quartered" },
+        { q: "What is an electric field?", options: ["Region around a magnet", "Region around a charge where an electric force is experienced", "Flow of electrons", "Resistance in a wire"], correct: "Region around a charge where an electric force is experienced" },
+        { q: "What is the SI unit of electric field strength?", options: ["N/C", "V*m", "C/N^2", "J/C"], correct: "N/C (Newton per Coulomb)" },
+        { q: "Electric field lines around a positive point charge are directed:", options: ["Inward toward the charge", "Outward away from the charge", "In concentric circles", "Perpendicular to the charge"], correct: "Outward away from the charge" },
+        { q: "Can electric field lines ever intersect or cross each other?", options: ["Yes", "No", "Only at high voltages", "Only near conductors"], correct: "No" },
+        { q: "What is an electric circuit?", options: ["An open path", "A complete closed path through which electric charges can flow", "A magnetic loop", "An insulating barrier"], correct: "A complete closed path through which electric charges can flow" },
+        { q: "What is electric current defined as?", options: ["Rate of flow of electric charge", "Amount of voltage", "Resistance per unit length", "Electrical energy"], correct: "Rate of flow of electric charge" },
+        { q: "What is the SI unit of electric current?", options: ["Volt", "Ampere (A)", "Coulomb", "Watt"], correct: "Ampere (A)" },
+        { q: "What is the conventional direction of electric current?", options: ["From negative to positive terminal", "From positive terminal to negative terminal", "Random direction", "Toward the earth"], correct: "From positive terminal to negative terminal" },
+        { q: "What is potential difference (voltage) measured in?", options: ["Ampere", "Volt (V)", "Ohm", "Watt"], correct: "Volt (V)" },
+        { q: "What does Ohm's Law establish?", options: ["Relationship between voltage, current, and resistance (V = IR)", "Power dissipation", "Magnetic force", "Charge quantization"], correct: "Relationship between voltage, current, and resistance (V = IR)" },
+        { q: "What is the SI unit of electrical resistance?", options: ["Siemens", "Volt", "Ohm (Omega)", "Farad"], correct: "Ohm (Omega)" },
+        { q: "How does the resistance of a wire depend on its length (L) and cross-sectional area (A)?", options: ["Proportional to length and inversely proportional to area", "Inversely proportional to length", "Independent of geometry", "Proportional to area squared"], correct: "Proportional to length and inversely proportional to area" },
+        { q: "When resistors are connected in series, what is the equivalent resistance (Req)?", options: ["Sum of individual resistances (Req = R1 + R2 + ...)", "Reciprocal sum", "Product divided by sum", "Smallest resistance"], correct: "Sum of individual resistances (Req = R1 + R2 + ...)" },
+        { q: "When resistors are connected in parallel, what happens to the equivalent resistance?", options: ["It is larger than the largest resistor", "It is smaller than the smallest individual resistor", "It equals the sum", "It is zero"], correct: "It is smaller than the smallest individual resistor" },
+        { q: "How must an ammeter be connected in a circuit to measure current?", options: ["In parallel", "In series", "Across the battery", "Anywhere"], correct: "In series" },
+        { q: "How must a voltmeter be connected in a circuit to measure potential difference?", options: ["In series", "In parallel across the component", "In a closed loop", "Directly to ground"], correct: "In parallel" },
+        { q: "What is the primary purpose of a fuse in an electrical circuit?", options: ["To increase voltage", "To protect against short circuits and overloading by melting when current exceeds safe limits", "To store electrical energy", "To regulate current smoothly"], correct: "To protect against short circuits and overloading by melting when current exceeds safe limits" },
+        { q: "What is a magnet?", options: ["Any metal object", "An object that produces a magnetic field and attracts iron/steel", "An electrostatic accumulator", "A conductor of heat"], correct: "An object that produces a magnetic field and attracts iron/steel" },
+        { q: "What are the poles of a magnet called?", options: ["Positive and negative", "North and South", "East and West", "Primary and secondary"], correct: "North and South" },
+        { q: "What happens when like magnetic poles are brought close together?", options: ["They attract", "They repel", "Nothing happens", "They neutralize"], correct: "They repel" },
+        { q: "What happens when unlike magnetic poles are brought close together?", options: ["They repel", "They attract", "They spark", "They demagnetize"], correct: "They attract" },
+        { q: "Can isolated magnetic monopoles exist (e.g., a single North pole separated from South)?", options: ["Yes", "No, magnetic poles always exist in pairs", "Only at absolute zero", "Yes, in strong electric fields"], correct: "No, magnetic poles always exist in pairs" },
+        { q: "What is a magnetic field?", options: ["Region around a charge", "Region around a magnet or moving charge where magnetic forces act", "Gravitational pull", "Flow of current"], correct: "Region around a magnet or moving charge where magnetic forces act" },
+        { q: "Outside a magnet, in what direction do magnetic field lines run?", options: ["From South pole to North pole", "From North pole to South pole", "In concentric circles", "Radially inward"], correct: "From North pole to South pole" },
+        { q: "Inside a magnet, in what direction do magnetic field lines run?", options: ["From North pole to South pole", "From South pole to North pole", "They do not exist inside", "Random directions"], correct: "From South pole to North pole" },
+        { q: "What is the SI unit of magnetic field strength (B)?", options: ["Weber", "Tesla (T)", "Gauss", "Henry"], correct: "Tesla (T)" },
+        { q: "What generates the Earth's magnetic field?", options: ["Iron ore deposits on the crust", "Movement of molten iron in the outer core", "Solar winds", "Atmospheric pressure"], correct: "Movement of molten iron in the outer core" },
+        { q: "What does a magnetic compass use to indicate direction?", options: ["GPS signals", "Earth's magnetic field aligning a small magnetized needle", "Electrostatic induction", "Gravitational pull"], correct: "Earth's magnetic field aligning a small magnetized needle" },
+        { q: "What kind of magnetic field is produced around a long straight current-carrying wire?", options: ["Uniform parallel lines", "Concentric circles surrounding the wire", "Radial lines outward", "Helical loops"], correct: "Concentric circles surrounding the wire" },
+        { q: "Which rule is used to determine the direction of the magnetic field around a current-carrying wire?", options: ["Right-hand grip rule", "Fleming's left-hand rule", "Lenz's law", "Coulomb's law"], correct: "Right-hand grip rule" },
+        { q: "What is the formula for the magnetic field (B) at a perpendicular distance d from a long straight wire carrying current I?", options: ["B = mu0 * I / (2 * pi * d)", "B = I * d / mu0", "B = mu0 * I * d", "B = I / (mu0 * d^2)"], correct: "B = mu0 * I / (2 * pi * d)" },
+        { q: "What is the magnetic force (F) on a charged particle q moving with velocity v in a magnetic field B?", options: ["F = q * v * B * sin(theta)", "F = q * E", "F = m * a", "F = I * L * B"], correct: "F = q * v * B * sin(theta)" },
+        { q: "When is the magnetic force on a moving charge in a magnetic field equal to zero?", options: ["When velocity is perpendicular to the field", "When velocity is parallel or anti-parallel to the magnetic field (theta = 0 or 180)", "When charge is maximum", "Never"], correct: "When velocity is parallel or anti-parallel to the magnetic field (theta = 0 or 180)" },
+        { q: "What is the formula for the magnetic force on a current-carrying wire of length L in a uniform magnetic field B?", options: ["F = I * L * B * sin(theta)", "F = q * v * B", "F = I^2 * R", "F = B / (I * L)"], correct: "F = I * L * B * sin(theta)" },
+        { q: "When two parallel wires carry currents in the same direction, how do they interact?", options: ["They repel each other", "They attract each other", "No force", "They rotate"], correct: "They attract each other" },
+        { q: "When two parallel wires carry currents in opposite directions, how do they interact?", options: ["They attract each other", "They repel each other", "They align perpendicularly", "They cancel out"], correct: "They repel each other" },
+        { q: "Which medical device uses powerful superconducting magnets to image internal body tissues?", options: ["X-ray machine", "MRI (Magnetic Resonance Imaging) scanner", "ECG monitor", "Ultrasound"], correct: "MRI (Magnetic Resonance Imaging) scanner" },
+        { q: "What is the resultant of two vectors of magnitudes 3 units and 4 units acting at right angles?", options: ["1 unit", "7 units", "5 units", "12 units"], correct: "5 units" },
+        { q: "If a car accelerates uniformly from rest at 2 m/s^2 for 5 seconds, what is its final velocity?", options: ["5 m/s", "10 m/s", "25 m/s", "50 m/s"], correct: "10 m/s" },
+        { q: "How far does the car in question 93 travel during those 5 seconds?", options: ["10 m", "25 m", "50 m", "100 m"], correct: "25 m" },
+        { q: "What is the density of an object with a mass of 200 g and a volume of 50 cm^3?", options: ["2 g/cm^3", "4 g/cm^3", "100 g/cm^3", "0.25 g/cm^3"], correct: "4 g/cm^3" },
+        { q: "If a force of 100 N is applied uniformly over a cross-sectional area of 0.02 m^2, what is the stress?", options: ["2 Pa", "500 Pa", "5000 Pa (or N/m^2)", "50000 Pa"], correct: "5000 Pa (or N/m^2)" },
+        { q: "What is the current in a circuit with a 12 V battery and a 4 ohm resistor?", options: ["3 A", "16 A", "48 A", "0.33 A"], correct: "3 A" },
+        { q: "What is the equivalent resistance of three 6 ohm resistors connected in series?", options: ["2 ohms", "6 ohms", "18 ohms", "36 ohms"], correct: "18 ohms" },
+        { q: "What is the equivalent resistance of two 6 ohm resistors connected in parallel?", options: ["3 ohms", "6 ohms", "12 ohms", "36 ohms"], correct: "3 ohms" },
+        { q: "What force acts on a 2 C charge moving at 4 m/s perpendicular to a 5 T magnetic field?", options: ["10 N", "20 N", "40 N", "80 N"], correct: "40 N" },
+        { q: "Which physical quantity is defined as displacement divided by time interval?", options: ["Instantaneous velocity", "Average velocity", "Acceleration", "Speed"], correct: "Average velocity" },
+        { q: "What is the magnitude of the gravitational acceleration g used in standard textbook problems?", options: ["8.90 m/s^2", "9.80 m/s^2", "10.0 m/s^2", "9.81 m/s^2"], correct: "9.80 m/s^2" },
+        { q: "Which instrument measures electric current in a circuit?", options: ["Voltmeter", "Ammeter", "Galvanometer", "Ohmmeter"], correct: "Ammeter" },
+        { q: "Which instrument measures potential difference across a circuit component?", options: ["Ammeter", "Voltmeter", "Rheostat", "Transformer"], correct: "Voltmeter" },
+        { q: "What is the resistance of a conductor if a voltage of 24 V produces a current of 2 A?", options: ["12 ohms", "48 ohms", "22 ohms", "0.08 ohms"], correct: "12 ohms" },
+        { q: "What happens to the brightness of identical lamps connected in series when another lamp is added?", options: ["They become brighter", "They become dimmer", "No change", "They turn off"], correct: "They become dimmer" },
+        { q: "What happens to the brightness of identical lamps connected in parallel when another lamp is added in parallel?", options: ["Each lamp's brightness remains the same", "They become dimmer", "They become brighter", "Voltage drops to zero"], correct: "Each lamp's brightness remains the same" },
+        { q: "What is the force on a 0.5 m wire carrying 4 A perpendicularly through a 2 T magnetic field?", options: ["1 N", "2 N", "4 N", "8 N"], correct: "4 N" },
+        { q: "Which material property indicates how strongly a material opposes electric current flow per unit geometry?", options: ["Conductivity", "Resistivity", "Permittivity", "Permeability"], correct: "Resistivity" },
+        { q: "What is the graphical representation of uniformly accelerated position-time data?", options: ["Straight line", "Parabola", "Hyperbola", "Sinusoid"], correct: "Parabola" },
+        { q: "What is the magnitude of charge on a single electron approximately?", options: ["1.6 x 10^-19 C", "9.1 x 10^-31 C", "6.02 x 10^23 C", "3.0 x 10^8 C"], correct: "1.6 x 10^-19 C" },
+        { q: "How many electrons constitute 1 Coulomb of charge?", options: ["1.6 x 10^-19 electrons", "6.25 x 10^18 electrons", "10^6 electrons", "9.1 x 10^31 electrons"], correct: "6.25 x 10^18 electrons" },
+        { q: "What is the primary reason domestic electrical wiring uses parallel circuits instead of series?", options: ["Parallel circuits allow appliances to operate independently at full voltage", "Parallel circuits use less wire", "Series circuits are illegal", "Series circuits have zero resistance"], correct: "Parallel circuits allow appliances to operate independently at full voltage" },
+        { q: "What does electrostatic induction involve?", options: ["Direct physical contact", "Charging an object without physical contact using an external electric field", "Friction between surfaces", "Chemical reactions"], correct: "Charging an object without physical contact using an external electric field" },
+        { q: "What is the relationship between frequency and wavelength for electromagnetic waves?", options: ["Directly proportional", "Inversely proportional", "No relationship", "Exponential"], correct: "Inversely proportional" },
+        { q: "What is a scalar quantity?", options: ["Quantity having magnitude only", "Quantity having both magnitude and direction", "Always a vector component", "Quantity with no units"], correct: "Quantity having magnitude only" },
+        { q: "What is a vector quantity?", options: ["Quantity having magnitude only", "Quantity having both magnitude and direction", "Constant value", "Pure number"], correct: "Quantity having both magnitude and direction" },
+        { q: "What is the term for the single vector that produces the same effect as multiple individual vectors combined?", options: ["Component vector", "Resultant vector", "Unit vector", "Null vector"], correct: "Resultant vector" },
+        { q: "What happens to the electrical resistance of most pure metallic conductors as their temperature increases?", options: ["Resistance decreases", "Resistance increases", "Resistance remains unchanged", "Resistance drops to zero"], correct: "Resistance increases" },
+        { q: "Which scientist formulated the laws of electrostatic force between point charges?", options: ["Isaac Newton", "Charles Coulomb", "Georg Ohm", "Michael Faraday"], correct: "Charles Coulomb" }
+    ];
+
+    function renderQuiz() {
+        const container = document.getElementById('questionsContainer');
+        let html = '';
+
+        quizData.forEach((item, index) => {
+            const qNum = index + 1;
+            html += `
+                <div class="question-card">
+                    <div class="question-title">${qNum}. ${item.q}</div>
+                    <div class="options">
+            `;
+            item.options.forEach((opt, optIndex) => {
+                const optLetter = String.fromCharCode(65 + optIndex);
+                html += `
+                    <label>
+                        <input type="radio" name="q${qNum}" value="${opt}">
+                        ${opt}
+                    </label>
+                `;
+            });
+            html += `
+                    </div>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let answeredCount = 0;
+
+        quizData.forEach((item, index) => {
+            const qNum = index + 1;
+            const selected = document.querySelector(`input[name="q${qNum}"]:checked`);
+            if (selected) {
+                answeredCount++;
+                if (selected.value === item.correct) {
+                    score++;
+                }
+            }
+        });
+
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.style.display = 'block';
+        resultsDiv.style.backgroundColor = '#e8f8f5';
+        resultsDiv.style.color = '#117a65';
+        resultsDiv.innerHTML = `You scored ${score} out of ${quizData.length} (${Math.round((score/quizData.length)*100)}%)! You answered ${answeredCount} out of ${quizData.length} questions.`;
+        
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    // Initialize the quiz on page load
+    window.onload = renderQuiz;
+</script>
+
+</body>
+</html>

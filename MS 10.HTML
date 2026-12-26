@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Grade 9 Learning Resources | ETHIO MY SITE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+
+    background:
+    linear-gradient(rgba(0,0,30,0.82), rgba(0,0,0,0.90)),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1600")
+    center/cover fixed;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.logo {
+    font-size: 23px;
+    color: #00e5ff;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* TITLE */
+.title {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 25px;
+
+    background: rgba(0,0,90,0.8);
+    border: 2px solid #00d9ff;
+    border-radius: 25px;
+
+    box-shadow: 0 0 25px rgba(0,200,255,0.5);
+}
+
+.title h1 {
+    font-size: clamp(22px, 4vw, 38px);
+    text-shadow: 0 0 15px #00d9ff;
+    line-height: 1.5;
+}
+
+.title p {
+    margin-top: 12px;
+    color: #dddddd;
+}
+
+/* RESOURCE CARDS */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    text-align: center;
+    padding: 40px 20px;
+
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 30px #00cfff;
+}
+
+.icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #eeeeee;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* COLORS */
+.textbooks h2 { color: #00e5ff; }
+.notes h2 { color: #66ff99; }
+.questions h2 { color: #ffcc66; }
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 23px;
+
+    color: white;
+    background: #0066cc;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    border-radius: 40px;
+    border: 2px solid white;
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #00d9ff;
+    color: black;
+    transform: scale(1.08);
+}
+
+.notes .btn {
+    background: #159447;
+}
+
+.questions .btn {
+    background: #bd7900;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 45px;
+    background: rgba(0,0,0,0.5);
+    color: #cccccc;
+}
+
+footer span {
+    color: #00e5ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🇪🇹 ETHIO MY SITE
+    </div>
+
+    <div class="title">
+        <h1>📚 GRADE 9 LEARNING RESOURCES</h1>
+        <p>Textbooks | Notes | Questions</p>
+    </div>
+
+</header>
+
+<main>
+
+    <div class="container">
+
+        <!-- TEXT BOOKS -->
+        <div class="card textbooks">
+
+            <div class="icon">📚</div>
+
+            <h2>TEXT BOOKS</h2>
+
+            <p>
+                Read your Grade 9 official textbooks
+                and explore different subjects
+                to improve your knowledge.
+            </p>
+
+            <a href="MS10tex.html"
+            target="_blank" class="btn">
+                Text Books →
+            </a>
+
+        </div>
+
+        <!-- NOTES -->
+        <div class="card notes">
+
+            <div class="icon">📝</div>
+
+            <h2>NOTES</h2>
+
+            <p>
+                Study Grade 9 organized notes,
+                important concepts and
+                detailed explanations.
+            </p>
+
+            <a href="ms 10 note.html"
+            target="_blank" class="btn">
+                Read Notes →
+            </a>
+
+        </div>
+
+        <!-- QUESTIONS -->
+        <div class="card questions">
+
+            <div class="icon">✍️</div>
+
+            <h2>QUESTIONS</h2>
+
+            <p>
+                Practice Grade 9 educational questions
+                and test your understanding
+                of different subjects.
+            </p>
+
+            <a href="ms 10 qu.html"
+            target="_blank" class="btn">
+                Practice Questions →
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p>© 2026 <span>ETHIO MY SITE</span> | All Rights Reserved</p>
+
+    <p>Learn Today, Lead Tomorrow! 🚀</p>
+
+</footer>
+
+</body>
+</html>

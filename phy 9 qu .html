@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 Physics - 120 Questions Comprehensive Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            background: #fff;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .question-card {
+            background: #fafafa;
+            border-left: 4px solid #3498db;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .question-card p {
+            font-weight: bold;
+            margin-top: 0;
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: #27ae60;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background-color: #219653;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f8f5;
+            border: 1px solid #a3e4d7;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #117a65;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Grade 9 Physics Textbook Quiz</h1>
+    <p class="subtitle">Comprehensive 120-Question Assessment (Units 1 to 7)</p>
+
+    <form id="quizForm">
+        <div id="quizContainer"></div>
+        <button type="button" class="submit-btn" onclick="calculateScore()">Submit Quiz & View Score</button>
+    </form>
+
+    <div id="results"></div>
+</div>
+
+<script>
+    // 120 Questions generated from the Grade 9 Physics Curriculum
+    const questions = [
+        // Unit 1: Physics and Human Society (Q1 - Q17)
+        {q: "The word 'physics' is derived from the Greek word 'phusis', meaning:", opts: ["Energy", "Nature", "Motion", "Matter"], ans: 1},
+        {q: "Which branch of physics deals with the behavior of the smallest particles like neutrons, protons, and electrons?", opts: ["Classical Mechanics", "Quantum Mechanics", "Thermodynamics", "Acoustics"], ans: 1},
+        {q: "Acoustics is the branch of physics that deals with:", opts: ["Light and optics", "Sound and its transmission", "Heat and thermal energy", "Atomic nuclei"], ans: 1},
+        {q: "Optics is the branch of physics which deals with:", opts: ["Magnetic fields", "Behavior and properties of light", "Motion of objects", "Structure of atoms"], ans: 1},
+        {q: "Thermodynamics studies:", opts: ["Thermal energy and heat transfer", "Astronomical objects", "Electrical circuits", "Nuclear reactions"], ans: 0},
+        {q: "Electromagnetism deals with:", opts: ["Sound waves", "Electromagnetic forces, electric and magnetic fields", "Fluid dynamics", "Chemical bonding"], ans: 1},
+        {q: "Nuclear physics deals with the structure, properties, and reactions of:", opts: ["Molecules", "Cells", "Nuclei of atoms", "Planets"], ans: 2},
+        {q: "Astrophysics applies the principles of physics to study:", opts: ["Earthquakes", "Astronomical objects and phenomena", "Human body tissues", "Simple machines"], ans: 1},
+        {q: "Chemistry is deeply rooted in:", opts: ["Atomic and molecular physics", "Astrophysics", "Quantum gravity", "Fluid mechanics"], ans: 0},
+        {q: "Medical physics involves diagnostics and therapy such as:", opts: ["X-rays and MRI", "Telescopes and microscopes", "Pulley systems", "Barometers"], ans: 0},
+        {q: "Who is known as the 'father of modern physics' and 'father of observational astronomy'?", opts: ["Isaac Newton", "Galileo Galilei", "Michael Faraday", "Albert Einstein"], ans: 1},
+        {q: "Sir Isaac Newton is famous for his laws of motion and:", opts: ["Relativity", "Gravity", "Electromagnetic induction", "Radioactivity"], ans: 1},
+        {q: "Michael Faraday contributed significantly to the study of:", opts: ["Electromagnetism and electrolysis", "Radioactivity", "General relativity", "Quantum mechanics"], ans: 0},
+        {q: "James Prescott Joule studied the nature of heat and its relationship to:", opts: ["Light", "Mechanical work", "Sound", "Magnetism"], ans: 1},
+        {q: "Marie Curie conducted pioneering research on:", opts: ["Optics", "Radioactivity", "Thermodynamics", "Mechanics"], ans: 1},
+        {q: "Albert Einstein is world-renowned for developing the:", opts: ["Laws of motion", "Theory of relativity", "Law of conservation of energy", "Principles of the lever"], ans: 1},
+        {q: "Physics developed from the renaissance to the end of the 19th century is called:", opts: ["Modern physics", "Classical physics", "Quantum physics", "Relativistic physics"], ans: 1},
+
+        // Unit 2: Physical Quantities (Q18 - Q35)
+        {q: "Which data measuring scale allows addition, subtraction, multiplication, and division?", opts: ["Nominal scale", "Ordinal scale", "Interval scale", "Ratio scale"], ans: 3},
+        {q: "Temperature measured in Celsius or Fahrenheit is an example of which scale?", opts: ["Nominal scale", "Ordinal scale", "Interval scale", "Ratio scale"], ans: 2},
+        {q: "How many basic/fundamental physical quantities are there in the SI system?", opts: ["5", "7", "9", "10"], ans: 1},
+        {q: "Which of the following is a fundamental physical quantity?", opts: ["Velocity", "Density", "Time", "Force"], ans: 2},
+        {q: "The SI unit of length is:", opts: ["Centimeter", "Kilometer", "Meter", "Millimeter"], ans: 2},
+        {q: "The SI unit of mass is:", opts: ["Gram", "Kilogram", "Milligram", "Tonne"], ans: 1},
+        {q: "The SI unit of time is:", opts: ["Minute", "Second", "Hour", "Day"], ans: 1},
+        {q: "Scientific notation expresses numbers in the general form:", opts: ["d x 10^n", "n + 10^d", "d / n", "10^d * n"], ans: 0},
+        {q: "What prefix represents a multiplier of 10^3?", opts: ["Mega", "Kilo", "Milli", "Micro"], ans: 1},
+        {q: "What prefix represents a multiplier of 10^-6?", opts: ["Milli", "Micro", "Nano", "Pico"], ans: 1},
+        {q: "Measurement is the comparison of an unknown quantity with a:", opts: ["Variable", "Standard unit", "Random guess", "Derived formula"], ans: 1},
+        {q: "Which of the following instruments is used to measure mass scientifically?", opts: ["Meter tape", "Beam balance", "Stopwatch", "Thermometer"], ans: 1},
+        {q: "Which of the following instruments measures time?", opts: ["Vernier caliper", "Stopwatch", "Micrometer", "Spring balance"], ans: 1},
+        {q: "Physical quantities that have only magnitude and no direction are called:", opts: ["Vectors", "Scalars", "Tensors", "Derived quantities"], ans: 1},
+        {q: "Physical quantities that have both magnitude and direction are called:", opts: ["Scalars", "Vectors", "Constants", "Base quantities"], ans: 1},
+        {q: "Which of the following is a scalar quantity?", opts: ["Velocity", "Displacement", "Force", "Speed"], ans: 3},
+        {q: "Which of the following is a vector quantity?", opts: ["Mass", "Temperature", "Acceleration", "Energy"], ans: 2},
+        {q: "What is 1 kilometer expressed in meters?", opts: ["10 m", "100 m", "1000 m", "10000 m"], ans: 2},
+
+        // Unit 3: Motion in a Straight Line (Q36 - Q55)
+        {q: "A continuous change in the position of an object relative to a reference frame is called:", opts: ["Rest", "Motion", "Inertia", "Equilibrium"], ans: 1},
+        {q: "The total path length traveled by a body is called:", opts: ["Displacement", "Distance", "Velocity", "Acceleration"], ans: 1},
+        {q: "The shortest distance between the initial and final positions with direction is:", opts: ["Distance", "Displacement", "Speed", "Path length"], ans: 1},
+        {q: "The SI unit of speed and velocity is:", opts: ["km/h", "m/s", "cm/s", "mi/h"], ans: 1},
+        {q: "Average speed is calculated as:", opts: ["Total distance / Total time", "Total displacement / Total time", "Velocity / Time", "Distance * Time"], ans: 0},
+        {q: "Average velocity is calculated as:", opts: ["Total distance / Time", "Total displacement / Total time", "Speed * Time", "Acceleration * Time"], ans: 1},
+        {q: "The rate of change of velocity is called:", opts: ["Speed", "Distance", "Acceleration", "Momentum"], ans: 2},
+        {q: "The SI unit of acceleration is:", opts: ["m/s", "m/s^2", "N/kg", "kg*m/s"], ans: 1},
+        {q: "Motion along a straight line with a constant velocity or speed is called:", opts: ["Uniform motion", "Accelerated motion", "Periodic motion", "Random motion"], ans: 0},
+        {q: "What does the slope of a position-time (s-t) graph represent?", opts: ["Acceleration", "Average velocity", "Force", "Distance"], ans: 1},
+        {q: "What does the slope of a velocity-time (v-t) graph represent?", opts: ["Distance", "Displacement", "Acceleration", "Speed"], ans: 2},
+        {q: "What does the area under a velocity-time graph represent in uniform motion?", opts: ["Acceleration", "Distance covered", "Force", "Power"], ans: 1},
+        {q: "If an object's velocity is constant, its acceleration is:", opts: ["Positive", "Negative", "Zero", "Infinite"], ans: 2},
+        {q: "A car speeding up has:", opts: ["Zero acceleration", "Positive acceleration", "Negative acceleration", "Constant zero velocity"], ans: 1},
+        {q: "A car slowing down (decelerating) has:", opts: ["Positive acceleration", "Negative acceleration", "Zero velocity", "Infinite acceleration"], ans: 1},
+        {q: "What device in a car gives information about instantaneous speed?", opts: ["Odometer", "Speedometer", "Barometer", "Thermometer"], ans: 1},
+        {q: "If a body starts from rest, its initial velocity is:", opts: ["1 m/s", "10 m/s", "Zero", "Maximum"], ans: 2},
+        {q: "Rectilinear motion refers to motion in:", opts: ["A circle", "A straight line", "Two dimensions", "A wave"], ans: 1},
+        {q: "Which quantity is strictly scalar among the following?", opts: ["Displacement", "Velocity", "Distance", "Acceleration"], ans: 2},
+        {q: "If initial and final positions are identical, the net displacement is:", opts: ["Maximum", "Zero", "Equal to distance", "Undefined"], ans: 1},
+
+        // Unit 4: Force, Work, Energy and Power (Q56 - Q75)
+        {q: "In mechanics, a force is best defined as:", opts: ["Energy stored in a body", "A push or a pull exerted on a body", "The rate of doing work", "The amount of matter"], ans: 1},
+        {q: "Forces that involve physical contact between objects are called:", opts: ["Non-contact forces", "Contact forces", "Gravitational forces", "Magnetic forces"], ans: 1},
+        {q: "Which of the following is a non-contact force?", opts: ["Frictional force", "Normal force", "Gravitational force", "Applied push"], ans: 2},
+        {q: "The SI unit of force is:", opts: ["Joule", "Newton", "Watt", "Pascal"], ans: 1},
+        {q: "Newton's first law of motion is also known as the law of:", opts: ["Acceleration", "Inertia", "Action and reaction", "Universal gravitation"], ans: 1},
+        {q: "Newton's second law of motion is expressed mathematically as:", opts: ["F = m*a", "W = m*g", "P = W/t", "E = m*c^2"], ans: 0},
+        {q: "Newton's third law states that:", opts: ["F = m*a", "Every action has an equal and opposite reaction", "Energy cannot be created or destroyed", "Objects at rest stay at rest"], ans: 1},
+        {q: "The resistance to motion when a body moves across a surface is called:", opts: ["Inertia", "Friction", "Gravity", "Momentum"], ans: 1},
+        {q: "The magnitude of the gravitational force acting on an object is called its:", opts: ["Mass", "Weight", "Inertia", "Density"], ans: 1},
+        {q: "The SI unit of work is the Joule, which is equivalent to:", opts: ["N * m", "N / m", "kg * m/s", "W * s^2"], ans: 0},
+        {q: "Work is done when a force is applied and the object moves:", opts: ["Perpendicular to force", "In the direction of displacement", "In a complete circle", "Without moving"], ans: 1},
+        {q: "The capacity to do work is defined as:", opts: ["Power", "Energy", "Force", "Momentum"], ans: 1},
+        {q: "Energy possessed by an object due to its motion is called:", opts: ["Potential energy", "Kinetic energy", "Chemical energy", "Thermal energy"], ans: 0},
+        {q: "The formula for kinetic energy is:", opts: ["m * g * h", "1/2 * m * v^2", "F * d", "m * a"], ans: 1},
+        {q: "Energy stored in an object due to its position or height is:", opts: ["Kinetic energy", "Gravitational potential energy", "Elastic energy", "Sound energy"], ans: 1},
+        {q: "The formula for gravitational potential energy is:", opts: ["1/2 * m * v^2", "m * g * h", "F / d", "p * v"], ans: 1},
+        {q: "The rate at which work is done or energy is transferred is called:", opts: ["Energy", "Power", "Force", "Momentum"], ans: 1},
+        {q: "The SI unit of power is:", opts: ["Joule", "Newton", "Watt", "Pascal"], ans: 2},
+        {q: "1 Watt is equal to:", opts: ["1 Joule * second", "1 Joule / second", "1 Newton * meter", "1 kg * m/s^2"], ans: 1},
+        {q: "Mass is a measure of an object's:", opts: ["Weight", "Inertia", "Velocity", "Volume"], ans: 1},
+
+        // Unit 5: Simple Machines (Q76 - Q95)
+        {q: "A simple machine is a device that:", opts: ["Creates energy", "Makes mechanical work easier using a single force", "Eliminates friction completely", "Multiplies energy"], ans: 1},
+        {q: "Simple machines can act as:", opts: ["Force multipliers", "Speed/distance multipliers", "Direction changers", "All of the above"], ans: 3},
+        {q: "The force applied to a machine is called:", opts: ["Load", "Effort", "Resistance", "Fulcrum"], ans: 1},
+        {q: "The force overcome or moved by a machine is called:", opts: ["Effort", "Load", "Power", "Work input"], ans: 0},
+        {q: "Mechanical advantage (M.A) is the ratio of:", opts: ["Effort to load", "Load to effort", "Work input to work output", "Distance moved by effort to load"], ans: 1},
+        {q: "Velocity ratio (V.R) is the ratio of:", opts: ["Load to effort", "Distance moved by effort to distance moved by load", "Work output to work input", "Force to acceleration"], ans: 1},
+        {q: "The efficiency of a real machine is always:", opts: ["Equal to 100%", "Greater than 100%", "Less than 100%", "Zero"], ans: 2},
+        {q: "Efficiency (eta) can be calculated as:", opts: ["M.A / V.R", "V.R / M.A", "Load * Effort", "Work input / Work output"], ans: 0},
+        {q: "A rigid bar free to turn about a fixed point called a fulcrum is a:", opts: ["Pulley", "Lever", "Wedge", "Screw"], ans: 1},
+        {q: "In a first-class lever, the:", opts: ["Load is in the middle", "Effort is in the middle", "Fulcrum is between the load and effort", "Fulcrum is at the end"], ans: 2},
+        {q: "In a second-class lever, the:", opts: ["Fulcrum is in the middle", "Load is between the fulcrum and effort", "Effort is between the load and fulcrum", "Fulcrum is at the load"], ans: 1},
+        {q: "In a third-class lever, the:", opts: ["Load is in the middle", "Fulcrum is in the middle", "Effort is between the fulcrum and the load", "Mechanical advantage is always > 1"], ans: 2},
+        {q: "A seesaw is an example of which class of lever?", opts: ["First-class lever", "Second-class lever", "Third-class lever", "Not a lever"], ans: 0},
+        {q: "A wheelbarrow is an example of which class of lever?", opts: ["First-class", "Second-class", "Third-class", "Pulley"], ans: 1},
+        {q: "A fishing pole or tweezers are examples of:", opts: ["First-class lever", "Second-class lever", "Third-class lever", "Wheel and axle"], ans: 2},
+        {q: "A sloping surface connecting two points at different heights is an:", opts: ["Inclined plane", "Wedge", "Screw", "Axle"], ans: 0},
+        {q: "A knife or an axe is an example of which simple machine?", opts: ["Lever", "Wedge", "Pulley", "Wheel"], ans: 1},
+        {q: "A cylinder with a helical thread around it used to hold objects together is a:", opts: ["Wedge", "Screw", "Pulley", "Lever"], ans: 1},
+        {q: "A wheel with a rod through its center is called a:", opts: ["Lever", "Wheel and axle", "Wedge", "Pulley"], ans: 1},
+        {q: "A fixed pulley is primarily used to:", opts: ["Multiply force infinitely", "Change the direction of force", "Eliminate friction", "Multiply speed by 10"], ans: 1},
+
+        // Unit 6: Mechanical Oscillation and Sound Wave (Q96 - Q110)
+        {q: "A to-and-fro motion about a fixed equilibrium point is called:", opts: ["Linear motion", "Oscillation / Periodic motion", "Random motion", "Uniform motion"], ans: 1},
+        {q: "The time taken for one complete cycle of wave or oscillation is called:", opts: ["Frequency", "Amplitude", "Period", "Wavelength"], ans: 2},
+        {q: "The number of complete waves passing a given point per unit time is:", opts: ["Period", "Frequency", "Amplitude", "Wave speed"], ans: 1},
+        {q: "The SI unit of frequency is:", opts: ["Second", "Hertz (Hz)", "Meter", "Joule"], ans: 1},
+        {q: "The maximum displacement from the equilibrium position is:", opts: ["Wavelength", "Amplitude", "Period", "Frequency"], ans: 1},
+        {q: "The distance between two adjacent crests or troughs is called:", opts: ["Amplitude", "Frequency", "Wavelength", "Period"], ans: 2},
+        {q: "Waves that require a material medium for propagation are:", opts: ["Electromagnetic waves", "Mechanical waves", "Radio waves", "X-rays"], ans: 1},
+        {q: "Waves that do not require a material medium (can travel through a vacuum) are:", opts: ["Mechanical waves", "Sound waves", "Electromagnetic waves", "Water waves"], ans: 2},
+        {q: "In transverse waves, particle vibration is:", opts: ["Parallel to wave propagation", "Perpendicular to wave propagation", "Circular", "Stationary"], ans: 1},
+        {q: "In longitudinal waves, particle vibration is:", opts: ["Perpendicular to wave propagation", "Parallel to wave propagation", "Stationary", "At 45 degrees"], ans: 1},
+        {q: "Sound waves are an example of:", opts: ["Transverse electromagnetic waves", "Longitudinal mechanical waves", "Stationary light waves", "Surface ripples"], ans: 1},
+        {q: "The reflection of sound from a hard surface is called:", opts: ["Diffraction", "Refraction", "An echo", "Interference"], ans: 2},
+        {q: "The highness or lowness of a sound depends on its:", opts: ["Loudness", "Pitch (frequency)", "Amplitude", "Timbre"], ans: 1},
+        {q: "The loudness of sound depends on its:", opts: ["Frequency", "Amplitude", "Wavelength", "Speed"], ans: 1},
+        {q: "The loudness of sound is measured in:", opts: ["Hertz", "Decibels (dB)", "Meters", "Joules"], ans: 1},
+
+        // Unit 7: Temperature and Thermometry (Q111 - Q120)
+        {q: "Temperature is defined as:", opts: ["The total energy of an object", "The degree of hotness or coldness / average kinetic energy", "The amount of heat transferred", "The thermal capacity"], ans: 1},
+        {q: "An instrument used to measure temperature accurately is a:", opts: ["Barometer", "Thermometer", "Hydrometer", "Manometer"], ans: 1},
+        {q: "The freezing point of water on the Celsius scale is:", opts: ["32 °C", "0 °C", "100 °C", "273 °C"], ans: 1},
+        {q: "The boiling point of water at sea level on the Celsius scale is:", opts: ["0 °C", "50 °C", "100 °C", "212 °C"], ans: 2},
+        {q: "The SI unit of temperature is:", opts: ["Degree Celsius", "Fahrenheit", "Kelvin", "Calorie"], ans: 2},
+        {q: "The temperature at which a substance has minimum/no thermal energy is:", opts: ["Freezing point", "Absolute zero", "Room temperature", "Boiling point"], ans: 1},
+        {q: "Absolute zero corresponds to what temperature in Celsius?", opts: ["0 °C", "-100 °C", "-273.15 °C", "-32 °C"], ans: 2},
+        {q: "Which liquid is commonly used in clinical and laboratory thermometers?", opts: ["Water", "Mercury or Alcohol", "Oil", "Acid"], ans: 1},
+        {q: "The increase in any one dimension of a solid when heated is called:", opts: ["Volume expansion", "Linear expansion", "Area expansion", "Isothermal contraction"], ans: 1},
+        {q: "Gases generally expand _____ liquids and solids when heated.", opts: ["Less than", "More than", "Equally to", "Inversely to"], ans: 1}
+    ];
+
+    function loadQuiz() {
+        const container = document.getElementById('quizContainer');
+        let output = '';
+
+        questions.forEach((item, index) => {
+            output += `<div class="question-card">
+                <p>${index + 1}. ${item.q}</p>`;
+            
+            item.opts.forEach((opt, optIndex) => {
+                output += `<label>
+                    <input type="radio" name="q${index}" value="${optIndex}"> ${opt}
+                </label>`;
+            });
+
+            output += `</div>`;
+        });
+
+        container.innerHTML = output;
+    }
+
+    function calculateScore() {
+        let score = 0;
+        let unanswered = 0;
+
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selected) {
+                if (parseInt(selected.value) === item.ans) {
+                    score++;
+                }
+            } else {
+                unanswered++;
+            }
+        });
+
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.style.display = 'block';
+        resultsDiv.innerHTML = `You scored ${score} out of ${questions.length} (${((score/questions.length)*100).toFixed(1)}%).<br>` +
+            (unanswered > 0 ? `<span style="font-size:14px; color:#c0392b;">(${unanswered} question(s) left unanswered)</span>` : 'Great job completing all questions!');
+        
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    window.onload = loadQuiz;
+</script>
+
+</body>
+</html>
