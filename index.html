@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +12,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -151,6 +152,37 @@ main {
 .purple { background: #8e44ad; }
 .red { background: #e53935; }
 
+/* ABOUT US */
+.about {
+    max-width: 1000px;
+    margin: 70px auto;
+    padding: 45px 30px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+}
+
+.about h2 {
+    color: #00e5ff;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.about p {
+    color: #eeeeee;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about h3 {
+    color: #00e5ff;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
 /* FOOTER */
 footer {
     text-align: center;
@@ -191,8 +223,8 @@ footer span {
         <a href="https://gemini.google.com/app" target="_blank">✨ AI Mode</a>
         <a href="https://www.google.com" target="_blank">🔍 Google</a>
         <a href="https://www.youtube.com" target="_blank">▶ YouTube</a>
-        <a href="https://translate.google.com/?sl=en&tl=am&op=translate"
-        target="_blank">🌐 Translator</a>
+        <a href="https://translate.google.com/?sl=en&tl=am&op=translate" target="_blank">🌐 Translator</a>
+        <a href="#about">👥 About Us</a>
     </nav>
 </header>
 
@@ -243,11 +275,59 @@ footer span {
 
     </div>
 </main>
+```html
+<!-- ABOUT US SECTION -->
+<section class="about" id="about">
 
-<footer>
-    <p>© 2026 <span>ETHIO MY SITE</span> | All Rights Reserved</p>
-    <p>Designed with ❤️ for Education and Technology</p>
-</footer>
+    <h2>👥 ABOUT US</h2>
+
+    <p>
+        Welcome to ETHIO MY SITE!
+        We are an educational and technology platform
+        created to help students discover knowledge,
+        improve their skills and explore the digital world.
+    </p>
+
+    <h3>👨‍💻 ABOUT THE CREATOR</h3>
+
+    <p>
+        My name is <strong style="color:#00e5ff;">
+        Mikiyas Gezaheng</strong>.
+        I am a Grade 10 student with an interest
+        in education, technology and computer programming.
+    </p>
+
+    <p>
+        I created ETHIO MY SITE to help students
+        access learning resources, improve their knowledge
+        and explore technology.
+    </p>
+
+    <h3>🎯 OUR MISSION</h3>
+
+    <p>
+        To make learning easier, more interesting
+        and accessible to students.
+    </p>
+
+    <h3>🚀 OUR VISION</h3>
+
+    <p>
+        To become a helpful online platform
+        for students who want to learn, develop
+        their skills and achieve their dreams.
+    </p>
+
+    <h3>❤️ THANK YOU FOR VISITING!</h3>
+
+    <p>
+        ETHIO MY SITE — Learn More. Dream Bigger.
+        Achieve More!
+    </p>
+
+</section>
+
+
 
 </body>
 </html>
